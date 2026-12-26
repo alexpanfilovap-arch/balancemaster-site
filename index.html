@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мастер Баланса (BalanceMaster) — личный финансовый учёт для Windows</title>
+    <meta name="description" content="Настольная программа для учёта личных финансов, кредитов, займов, мультивалютных счетов и платёжного календаря (Шахматки). Все данные хранятся только на вашем компьютере.">
+    <style>
+        :root {
+            --bg-main: #0f1117;
+            --bg-card: #181b24;
+            --bg-card-hover: #1f2330;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-blue: #2563eb;
+            --accent-green: #10b981;
+            --accent-green-hover: #059669;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(15, 17, 23, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+        .logo-badge {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #10b981);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; color: #fff; font-size: 16px;
+        }
+        nav { display: flex; gap: 24px; font-size: 14px; color: var(--text-secondary); }
+        nav a:hover { color: var(--text-primary); }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 13px 24px; border-radius: var(--radius-md);
+            font-weight: 600; font-size: 15px; cursor: pointer; border: none;
+            transition: all 0.2s ease;
+        }
+        .btn-primary { background-color: var(--accent-green); color: #ffffff; }
+        .btn-primary:hover { background-color: var(--accent-green-hover); transform: translateY(-1px); }
+        .btn-secondary { background-color: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background-color: var(--bg-card-hover); }
+        .btn-sm { padding: 9px 16px; font-size: 13px; }
+        .hero { padding: 72px 0 56px; text-align: center; }
+        .version-pill {
+            display: inline-block; padding: 5px 14px; border-radius: 999px;
+            background: rgba(37, 99, 235, 0.15); border: 1px solid rgba(37, 99, 235, 0.35);
+            color: #60a5fa; font-size: 13px; font-weight: 600; margin-bottom: 20px;
+        }
+        h1 {
+            font-size: clamp(30px, 4.5vw, 48px); line-height: 1.18; font-weight: 800;
+            max-width: 840px; margin: 0 auto 18px; letter-spacing: -0.02em;
+        }
+        .hero-subtitle { font-size: 18px; color: var(--text-secondary); max-width: 680px; margin: 0 auto 32px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 14px; }
+        .hero-note { font-size: 13px; color: var(--text-secondary); }
+        section { padding: 56px 0; }
+        .section-title { text-align: center; font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+        .section-desc { text-align: center; color: var(--text-secondary); max-width: 620px; margin: 0 auto 40px; font-size: 15px; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 26px; }
+        .card-icon { font-size: 26px; margin-bottom: 14px; }
+        .card h3 { font-size: 18px; margin-bottom: 8px; }
+        .card p { font-size: 14px; color: var(--text-secondary); }
+        .screens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 24px; }
+        .screen-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; }
+        .screen-placeholder {
+            aspect-ratio: 16 / 9;
+            background: #13161f;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+        .screen-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+        .screen-card:hover .screen-placeholder img {
+            transform: scale(1.015);
+        }
+        .screen-caption { padding: 16px 20px; }
+        .screen-caption h4 { font-size: 16px; margin-bottom: 4px; }
+        .screen-caption p { font-size: 13px; color: var(--text-secondary); }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; max-width: 820px; margin: 0 auto; }
+        .price-card {
+            background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+            padding: 32px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .price-card.featured { border-color: rgba(16, 185, 129, 0.45); box-shadow: 0 12px 36px rgba(16, 185, 129, 0.08); }
+        .price-amount { font-size: 32px; font-weight: 800; margin: 14px 0; }
+        .price-list { list-style: none; margin: 16px 0 28px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-secondary); }
+        .price-list li::before { content: "✓ "; color: var(--accent-green); font-weight: 700; }
+        .install-hint {
+            background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: var(--radius-lg); padding: 22px 26px; max-width: 820px; margin: 32px auto 0; font-size: 14px;
+        }
+        .install-hint strong { color: #fbbf24; }
+        footer { border-top: 1px solid var(--border-color); padding: 36px 0 48px; margin-top: 40px; font-size: 13px; color: var(--text-secondary); }
+        .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+        .footer-links a:hover, .link-btn:hover { color: var(--text-primary); text-decoration: underline; }
+        .link-btn { background: none; border: none; color: var(--text-secondary); font-size: 13px; cursor: pointer; font-family: inherit; }
+        dialog {
+            background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); max-width: 680px; width: 92%; padding: 28px; margin: auto;
+        }
+        dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+        .modal-body {
+            max-height: 60vh; overflow-y: auto; font-size: 13px; color: var(--text-secondary);
+            margin: 16px 0 20px; display: flex; flex-direction: column; gap: 10px;
+        }
+        @media (max-width: 640px) {
+            nav { display: none; }
+            .screens-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">
+            <span class="logo-badge">БМ</span>
+            <span>Мастер Баланса <span style="color: var(--text-secondary); font-weight: 500;">(BalanceMaster)</span></span>
+        </a>
+        <nav>
+            <a href="#features">Возможности</a>
+            <a href="#screens">Интерфейс</a>
+            <a href="#pricing">Скачать и купить</a>
+            <a href="#contacts">Реквизиты</a>
+        </nav>
+        <a href="#pricing" class="btn btn-primary btn-sm">Скачать бесплатно</a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <div class="version-pill">Версия 1.0.0 для Windows 10 / 11 (64-бит)</div>
+            <h1>Личный финансовый пульт без таблиц и кассовых разрывов</h1>
+            <p class="hero-subtitle">
+                Настольная программа <strong>«Мастер Баланса» (BalanceMaster)</strong> помогает держать под контролем регулярные расходы, кредиты, займы и счета в разных валютах. Все данные хранятся локально только на вашем компьютере.
+            </p>
+            <div class="hero-actions">
+                <a href="#download-link-placeholder" class="btn btn-primary" id="heroDownloadBtn">
+                    ⬇ Скачать бесплатно (30 дней пробный период)
+                </a>
+                <a href="#pricing" class="btn btn-secondary">
+                    🔑 Купить ключ активации
+                </a>
+            </div>
+            <div class="hero-note">
+                Полный доступ на 30 дней без привязки банковской карты • Установка за 30 секунд
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">Почему «Мастер Баланса», а не таблицы и облачные трекеры</h2>
+            <p class="section-desc">Инструмент спроектирован для спокойного планирования будущих платежей и защиты семейного бюджета.</p>
+
+            <div class="features-grid">
+                <div class="card">
+                    <div class="card-icon">📅</div>
+                    <h3>Платёжная сетка (Шахматка)</h3>
+                    <p>Наглядный календарь будущих списаний с учётом регулярных обязательств и «призрачных» прогнозов на месяц вперёд — вы заранее видите дни, когда может не хватить средств.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Прогноз кассовых разрывов</h3>
+                    <p>График движения средств на 90 дней вперёд объединяет текущие остатки на кошельках, плановые расходы и регулярные доходы (зарплату, аванс).</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💳</div>
+                    <h3>Умный учёт кредитов и займов</h3>
+                    <p>Разделение платежа на тело долга и проценты, мастер пролонгации краткосрочных займов с пересчётом процентов по дням и фиксация скидок при досрочном закрытии.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💱</div>
+                    <h3>Мультивалютные кошельки</h3>
+                    <p>Счета в RUB, USD, EUR, GBP, AED и CNY с автоматической загрузкой актуальных рыночных курсов FOREX и пересчётом общего капитала в базовую валюту.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔒</div>
+                    <h3>100% приватность на вашем ПК</h3>
+                    <p>Ваша база данных (<code>.bmstr</code>) и прикреплённые к платежам чеки/квитанции хранятся только у вас в папке «Документы». Никаких облачных серверов и передачи паролей от банков.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Сводный отчёт «План / Факт» и Канбан</h3>
+                    <p>Глубокая аналитика по категориям, контрагентам, объектам и владельцам счетов, а также доска приоритетов выплат и напоминания в Центр уведомлений Windows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="screens">
+        <div class="container">
+            <h2 class="section-title">Интерфейс программы</h2>
+            <p class="section-desc">Тёмная и светлая темы оформления, локализация на русский и английский языки.</p>
+
+            <div class="screens-grid">
+                <div class="screen-card">
+                    <div class="screen-placeholder">
+                        <img src="images/main.png" alt="Главный экран Мастер Баланса">
+                    </div>
+                    <div class="screen-caption">
+                        <h4>Главный пульт управления</h4>
+                        <p>Ближайшие платежи (Топ-10), задачи на день, актуальные курсы FOREX и прогноз остатка на конец месяца.</p>
+                    </div>
+                </div>
+
+                <div class="screen-card">
+                    <div class="screen-placeholder">
+                        <img src="images/grid.png" alt="Платёжная сетка Шахматка">
+                    </div>
+                    <div class="screen-caption">
+                        <h4>Платёжная сетка (Шахматка)</h4>
+                        <p>Матрица обязательств по датам с цветовой индикацией статусов оплаты, просрочек и будущих планов.</p>
+                    </div>
+                </div>
+
+                <div class="screen-card">
+                    <div class="screen-placeholder">
+                        <img src="images/forecast.png" alt="График прогноза движения средств">
+                    </div>
+                    <div class="screen-caption">
+                        <h4>Прогноз движения средств и защита от разрывов</h4>
+                        <p>Посуточный график остатков на 90 дней вперёд с детализацией списаний и регулярных доходов по дням.</p>
+                    </div>
+                </div>
+
+                <div class="screen-card">
+                    <div class="screen-placeholder">
+                        <img src="images/kanban.png" alt="Канбан приоритетов выплат">
+                    </div>
+                    <div class="screen-caption">
+                        <h4>Канбан приоритетов выплат</h4>
+                        <p>Распределение платежей по срочности («Действуй сегодня», «Подготовить», «Запланировано», «Оплачено») и режимы погашения/продления.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title">Честные условия без ежемесячных подписок</h2>
+            <p class="section-desc">Попробуйте программу в реальной работе целый месяц, а затем активируйте бессрочную лицензию.</p>
+
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div>
+                        <span style="color: #60a5fa; font-weight: 600; font-size: 13px;">ПРОБНЫЙ ПЕРИОД</span>
+                        <div class="price-amount">0 ₽ <span style="font-size: 15px; font-weight: 400; color: var(--text-secondary);">/ 30 дней</span></div>
+                        <ul class="price-list">
+                            <li>Полный доступ ко всем функциям без ограничений</li>
+                            <li>Без регистрации и привязки банковской карты</li>
+                            <li>Неограниченное количество кошельков и баз данных</li>
+                            <li>После 30-го дня ваши данные остаются открытыми для просмотра и резервного копирования</li>
+                        </ul>
+                    </div>
+                    <a href="#download-link-placeholder" class="btn btn-secondary" style="width: 100%;">
+                        ⬇ Скачать установщик (Windows)
+                    </a>
+                </div>
+
+                <div class="price-card featured">
+                    <div>
+                        <span style="color: var(--accent-green); font-weight: 600; font-size: 13px;">ПОЛНАЯ ЛИЦЕНЗИЯ (ВЕТКА 1.x)</span>
+                        <div class="price-amount">1 990 ₽ <span style="font-size: 15px; font-weight: 400; color: var(--text-secondary);">разово</span></div>
+                        <ul class="price-list">
+                            <li>Бессрочная лицензия на все версии ветки 1.x</li>
+                            <li>Бесплатные обновления внутри версии 1.x</li>
+                            <li>Мгновенная автоматическая доставка ключа после оплаты</li>
+                            <li>Официальный чек от плательщика НПД (самозанятого)</li>
+                        </ul>
+                    </div>
+                    <a href="#yandex-market-placeholder" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+                        🛒 Купить ключ на Яндекс Маркете
+                    </a>
+                </div>
+            </div>
+
+            <div class="install-hint">
+                <strong>Памятка при первой установке в Windows:</strong> поскольку дистрибутив выпущен независимым разработчиком, фильтр Windows SmartScreen при первом запуске скачанного файла может показать окно <em>«Система Windows защитила ваш компьютер»</em>. Нажмите <strong>«Подробнее»</strong> → <strong>«Выполнить в любом случае»</strong>.
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer id="contacts">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 6px;">
+                    Мастер Баланса (BalanceMaster) © 2026
+                </div>
+                <div>Правообладатель: NickMesh (самозанятый, ИНН: 111111111111)</div>
+                <div>Поддержка пользователей: <a href="mailto:укажите_ваш_email@gmail.com" style="color: #60a5fa;">укажите_ваш_email@gmail.com</a></div>
+            </div>
+            <div class="footer-links">
+                <button type="button" class="link-btn" onclick="document.getElementById('eulaModal').showModal()">
+                    Лицензионное соглашение (Оферта)
+                </button>
+                <a href="#pricing">Скачать дистрибутив</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<dialog id="eulaModal">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-size: 18px;">Лицензионное соглашение и отказ от ответственности</h3>
+        <button type="button" class="link-btn" style="font-size: 20px;" onclick="document.getElementById('eulaModal').close()">✕</button>
+    </div>
+    <div class="modal-body">
+        <p><strong>1. Предмет соглашения:</strong> Правообладатель предоставляет Пользователю простую (неисключительную) лицензию на использование программы для ЭВМ «Мастер Баланса» (BalanceMaster) для ведения личного финансового учёта на персональном компьютере под управлением ОС Windows.</p>
+        <p><strong>2. Пробный период и активация:</strong> Программа предоставляется бесплатно на 30 календарных дней с момента первого запуска. Для продолжения создания новых записей после истечения пробного периода требуется ввод лицензионного ключа.</p>
+        <p><strong>3. Конфиденциальность данных:</strong> Программа работает локально и не передаёт финансовые данные, базы данных и прикреплённые документы на серверы Правообладателя. Пользователь самостоятельно обеспечивает сохранность и резервного копирование своих файлов.</p>
+        <p><strong>4. Отказ от ответственности:</strong> Программа является вспомогательным инструментом учёта и не является финансовой, кредитной или юридической консультацией. Расчёты носят справочный характер; точную сумму задолженности и графики платежей необходимо сверять с кредитной организацией.</p>
+    </div>
+    <div style="text-align: right;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('eulaModal').close()">Понятно</button>
+    </div>
+</dialog>
+
+<dialog id="imgModal" style="max-width: 94vw; width: auto; padding: 12px; background: #0f1117;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px;">
+        <span id="imgModalTitle" style="font-size: 14px; font-weight: 600; color: var(--text-primary);"></span>
+        <button type="button" class="link-btn" style="font-size: 20px;" onclick="document.getElementById('imgModal').close()">✕</button>
+    </div>
+    <img id="imgModalPreview" src="" alt="" style="max-width: 90vw; max-height: 82vh; display: block; border-radius: 8px;">
+</dialog>
+
+<script>
+    const imgModal = document.getElementById('imgModal');
+    const imgPreview = document.getElementById('imgModalPreview');
+    const imgTitle = document.getElementById('imgModalTitle');
+
+    document.querySelectorAll('.screen-placeholder img').forEach(img => {
+        img.addEventListener('click', () => {
+            imgPreview.src = img.src;
+            imgPreview.alt = img.alt;
+            imgTitle.textContent = img.alt;
+            imgModal.showModal();
+        });
+    });
+
+    imgModal.addEventListener('click', e => {
+        if (e.target === imgModal) imgModal.close();
+    });
+</script>
+
+</body>
+</html>
