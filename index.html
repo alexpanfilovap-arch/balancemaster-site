@@ -134,6 +134,9 @@
             .screens-grid { grid-template-columns: 1fr; }
         }
     </style>
+
+<link rel="stylesheet" href="https://googleapis.com" />
+
 </head>
 <body>
 
@@ -262,6 +265,124 @@
             </div>
         </div>
     </section>
+<!-- Блок Быстрый старт с встроенными векторными SVG-иконками Material 3 -->
+<section id="quickstart" style="padding: 72px 0; border-top: 1px solid var(--border-color);">
+    <style>
+        .m3-btn-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+        .m3-btn-badge svg {
+            width: 19px;
+            height: 19px;
+            fill: currentColor;
+        }
+    </style>
+
+    <div class="container">
+        <div style="text-align: center; max-width: 740px; margin: 0 auto 48px;">
+            <span style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-size: 13px; font-weight: 600; margin-bottom: 12px;">
+                Руководство для первого запуска
+            </span>
+            <h2 style="font-size: 32px; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">
+                Быстрый старт: логика работы за 6 шагов
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.6;">
+                Кнопки на верхней панели инструментов расположены последовательно слева направо по ходу движения денег. Пройдите этот цикл один раз — и программа построит точный прогноз вашего бюджета.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; max-width: 1060px; margin: 0 auto;">
+            <!-- Шаг 1: add -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span class="m3-btn-badge" style="background: #2563eb;" title="Добавить обязательство">
+                        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                    </span>
+                    <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0;">1. Создайте обязательство</h3>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin: 0;">
+                    Нажмите синюю кнопку с плюсом в левом верхнем углу экрана и задайте правило расхода: кредит, коммунальные услуги, подписку или регулярный платёж.
+                </p>
+            </div>
+
+            <!-- Шаг 2: edit_calendar -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span class="m3-btn-badge" style="background: #2563eb;" title="Запланировать платёж">
+                        <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h7v-2H5V10h14v2h2V6c0-1.1-.9-2-2-2zm-3.16 14.26-1.41-1.41 4.24-4.24 1.41 1.41-4.24 4.24zm-2.12 2.12v-1.41l4.95-4.95 1.41 1.41-4.95 4.95h-1.41z"/></svg>
+                    </span>
+                    <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0;">2. Подтвердите начисление</h3>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin: 0;">
+                    Нажмите кнопку с календарём и выберите обязательство в строке сверху. При первом сохранении программа сама откроет окно начисления (проверьте и сохраните его), а для регулярных платежей — вкладку <strong>«График платежей»</strong> с предварительными строками бледным шрифтом: сделайте по ним <strong>двойной клик</strong>, чтобы подтвердить.
+                </p>
+            </div>
+
+            <!-- Шаг 3: price_check -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span class="m3-btn-badge" style="background: #2E7D32;" title="Регистрация оплаты">
+                        <svg viewBox="0 0 24 24"><path d="M11 13V9h2v4h-2zm0 4v-2h2v2h-2zm-6-2h4v2H5v-2zm0-4h4v2H5v-2zm0-4h8v2H5V7zm14.59 4.58-4.24 4.24-2.12-2.12-1.41 1.41 3.53 3.54 5.66-5.66-1.42-1.41z"/></svg>
+                    </span>
+                    <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0;">3. Регистрируйте оплату</h3>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin: 0;">
+                    Зелёная кнопка позволяет отмечать фактическую оплату начислений по мере списания средств, переводя плановые суммы в историю платежей.
+                </p>
+            </div>
+
+            <!-- Шаг 4: calculate -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span class="m3-btn-badge" style="background: #2563eb;" title="Кошельки и остатки">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z"/></svg>
+                    </span>
+                    <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0;">4. Укажите кошельки и остатки</h3>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin: 0;">
+                    Кнопка с калькулятором открывает управление счетами: создайте кошельки, введите текущие остатки и ожидаемые поступления. Эти данные нужны для расчёта прогноза — актуализируйте остатки вручную после операций.
+                </p>
+            </div>
+
+            <!-- Шаг 5: auto_graph + psychology_alt -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span class="m3-btn-badge" style="background: #37474F;" title="График прогноза">
+                        <svg viewBox="0 0 24 24"><path d="M14.06 9.94 12 9l2.06-.94L15 6l.94 2.06L18 9l-2.06.94L15 12l-.94-2.06zM4 14l.94-2.06L7 11l-2.06-.94L4 8l-.94 2.06L1 11l2.06.94L4 14zm4.5-5 1.09-2.41L12 5.5 9.59 4.41 8.5 2 7.41 4.41 5 5.5l2.41 1.09L8.5 9zm-4 11.5 6-6.01 4 4L23 8.93l-1.41-1.41-7.09 7.97-4-4L3 19l1.5 1.5z"/></svg>
+                    </span>
+                    <span class="m3-btn-badge" style="background: #4F378B; margin-left: -4px;" title="Песочница покупок">
+                        <svg viewBox="0 0 24 24"><path d="M19.94 9.06C19.5 5.73 16.57 3 13 3c-3.87 0-7 3.13-7 7 0 2.38 1.19 4.47 3 5.74V19c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-3.26c1.81-1.27 3-3.36 3-5.74 0-.32-.02-.63-.06-.94zM13 14.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.12-5.12c-.46.46-.62.88-.62 1.62h-1c0-1.08.28-1.74.91-2.37.45-.45.59-.73.59-1.13 0-.55-.45-1-1-1s-1 .45-1 1h-1c0-1.1.9-2 2-2s2 .9 2 2c0 .66-.27 1.19-.88 1.88z"/></svg>
+                    </span>
+                    <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0;">5. Прогноз и песочница покупок</h3>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin: 0;">
+                    Кнопка с графиком строит прогноз остатка баланса. А фиолетовая кнопка рядом предназначена для ввода планируемых покупок, чтобы сразу проверить, хватит ли денег без увода бюджета в минус.
+                </p>
+            </div>
+
+            <!-- Шаг 6: settings -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span class="m3-btn-badge" style="background: #263238;" title="Настройки и справочники">
+                        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                    </span>
+                    <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0;">6. Настройки и справочники</h3>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin: 0;">
+                    Кнопка с шестерёнкой открывает управление справочниками, выбор базовой валюты расчёта и настройку основных параметров программы.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
 
     <section id="pricing">
         <div class="container">
