@@ -135,8 +135,6 @@
         }
     </style>
 
-<link rel="stylesheet" href="https://googleapis.com" />
-
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -179,10 +177,10 @@
                 Настольная программа <strong>«Мастер Баланса» (BalanceMaster)</strong> помогает держать под контролем регулярные расходы, кредиты, займы и счета в разных валютах. Все данные хранятся локально только на вашем компьютере.
             </p>
             <div class="hero-actions">
-                <a href="://github.com/alexpanfilovap-arch/balancemaster-site/releases/download/v1.0.0/BalanceMaster_Setup_v1.0.0.exe" class="btn btn-primary" id="heroDownloadBtn">
+                <a href="https://github.com/alexpanfilovap-arch/balancemaster-site/releases/download/v1.0.0/BalanceMaster_Setup_v1.0.0.exe" class="btn btn-primary" id="heroDownloadBtn">
                     ⬇ Скачать бесплатно (30 дней пробный период)
                 </a>
-                <a href="#pricing" class="btn btn-secondary">
+                <a href="https://market.yandex.ru/card/master-balansa-balancemaster-1-x--elektronnyy-klyuch-litsenzii-dlya-windows-bessrochnaya/265008173986709504?do-waremd5=jzZ0lBAONsa5w5g3MSbsjw&businessId=217165632" class="btn btn-secondary">
                     🔑 Купить ключ активации
                 </a>
             </div>
@@ -442,7 +440,7 @@
                             <li>Официальный чек от плательщика НПД (самозанятого)</li>
                         </ul>
                     </div>
-                    <a href="#yandex-market-placeholder" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+                    <a href="https://market.yandex.ru/card/master-balansa-balancemaster-1-x--elektronnyy-klyuch-litsenzii-dlya-windows-bessrochnaya/265008173986709504?do-waremd5=jzZ0lBAONsa5w5g3MSbsjw&businessId=217165632" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
                         🛒 Купить ключ на Яндекс Маркете
                     </a>
                 </div>
@@ -528,17 +526,27 @@
         Понятно
     </button>
 </div>
-
 <script>
     (function() {
         if (localStorage.getItem('bm_cookie_accepted') !== '1') {
             var banner = document.getElementById('cookieBanner');
             if (banner) banner.style.display = 'flex';
         }
-        document.querySelectorAll('a[href$=".exe"], a[href*="/releases/"]').forEach(function(link) {
+
+        // 1. Цель: скачивание установщика (GitHub или Яндекс Диск)
+        document.querySelectorAll('a[href$=".exe"], a[href*="/releases/"], a[href*="disk.yandex.ru"]').forEach(function(link) {
             link.addEventListener('click', function() {
                 if (typeof ym === 'function') {
                     ym(115998006, 'reachGoal', 'download_installer');
+                }
+            });
+        });
+
+        // 2. Цель: клик по кнопке покупки ключа на Яндекс Маркете
+        document.querySelectorAll('a[href*="market.yandex.ru"]').forEach(function(link) {
+            link.addEventListener('click', function() {
+                if (typeof ym === 'function') {
+                    ym(115998006, 'reachGoal', 'click_buy_ym');
                 }
             });
         });
